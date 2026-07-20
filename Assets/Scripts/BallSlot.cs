@@ -1,0 +1,26 @@
+using PathCreation;
+using UnityEngine;
+
+public class BallSlot : MonoBehaviour
+{
+    private PathCreator pathCreator;
+    private GameProperties gameProperties;
+
+    public Ball ball;
+    public float distanceTraveled;
+    void Start()
+    {
+        pathCreator = FindFirstObjectByType<PathCreator>();
+        gameProperties = FindFirstObjectByType<GameProperties>();
+    }
+
+    void Update()
+    {
+        distanceTraveled += gameProperties.ballSlotSpeed * Time.deltaTime;
+        if(distanceTraveled > pathCreator.path.length)
+        {
+            distanceTraveled = 0;
+        }
+        transform.position = pathCreator.path.GetPointAtDistance(distanceTraveled);
+    }
+}
